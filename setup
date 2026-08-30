@@ -4,6 +4,7 @@
 readonly APP_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)  # Get the absolute path of the current directory
 readonly UPDATE_FILE="$APP_DIR/update"
 readonly CONFIG_FILE="$APP_DIR/.config"
+readonly LOG_DIR="$APP_DIR/logs"
 
 # Read config from input
 read -p "Please enter No-IP username: " username
@@ -22,6 +23,11 @@ echo "Save config successfully"
 chmod 700 $UPDATE_FILE
 chmod 600 $CONFIG_FILE
 echo "Chmod files successfully"
+
+# If log folder does not exist then create it
+if [ ! -d "$LOG_DIR" ]; then
+    mkdir -p "$LOG_DIR"
+fi
 
 # If $HOME/bin is not in $PATH then append it to ~/.bashrc
 if [[ ":$PATH:" != *":$HOME/bin:"* ]]; then
